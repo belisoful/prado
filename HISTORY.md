@@ -1,4 +1,5 @@
 ## Version 4.4.0 - TBA
+ENH: Issue #1728 - `TSocketServer::select()` maps the ready streams back to the given sets by key in one pass; it searched the ready streams once per watched stream. (belisoful)
 ENH: Issue #1728 - `TLogRoute::formatLogMessage()` indents the continuation lines of a message and writes its other control characters as `\xNN`, so a logged line feed cannot forge an entry; `TLogRoute.EscapeControlCharacters` (default true) turns it off. See UPGRADE.md. (belisoful)
 BUG: Issue #1728 - `TSocketReactor` refuses a stream at or above `FD_SETSIZE` where it enters, with a `TSocketException`, and `TSocketServer::select()` throws for a refused wait; one such stream stopped the loop for every stream. (belisoful)
 ENH: The TLS clients refuse a server below a minimum TLS version, `1.2` by default: `THttpClient::MinTlsVersion` and `THttpClientOption::MIN_TLS_VERSION` for every HTTP handler, `TCronWakeRedis::MinTlsVersion`, and the default handshake of `TSocketStream::enableCryptoAsync()`. `TTlsVersion` names the versions. (belisoful)
